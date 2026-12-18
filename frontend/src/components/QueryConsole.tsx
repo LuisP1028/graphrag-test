@@ -1,4 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { IS_STATIC_PAGES } from "../api/client";
+import {
+  HF_ROUTER_MODEL_OPTIONS,
+  getSavedHfModel,
+  getSavedHfToken,
+  saveHfModel,
+  saveHfToken,
+} from "../api/staticRuntime";
 import type { CitationDTO } from "../api/types";
 import { parseAnswerSegments } from "../lib/citations";
 import { useAppStore } from "../state/store";
@@ -22,8 +30,12 @@ export function QueryConsole() {
   const setQuestion = useAppStore((s) => s.setQuestion);
   const submitQuery = useAppStore((s) => s.submitQuery);
   const selectNode = useAppStore((s) => s.selectNode);
+  const pollModels = useAppStore((s) => s.pollModels);
 
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [hfTokenInput, setHfTokenInput] = useState<string>(() => (IS_STATIC_PAGES ? getSavedHfToken() : ""));
+  const [hfModel, setHfModel] = useState<string>(() => (IS_STATIC_PAGES ? getSavedHfModel() : ""));
+  const [hfSavedNotice, setHfSavedNotice] = useState(false);
 
   useEffect(() => {
     if (queryStatus !== "loading" || !queryStartedAt) {
@@ -67,6 +79,82 @@ export function QueryConsole() {
         <h2>Hugging Face GraphRAG Query Console</h2>
       </div>
 
+      {IS_STATIC_PAGES ? (
+        <details className="hf-static-config" open={!hfTokenInput}>
+          <summary>
+            <span>
+              Hugging Face Inference API:{" "}
+              <strong>{hfTokenInput ? `Connected (${hfModel.split("/").pop()})` : "Built-in Grounded Mode (Optional HF Token)"}</strong>
+            </span>
+          </summary>
+          <div className="hf-static-config-body">
+            <p className="hf-static-hint">
+              Works out of the box using verified graph facts. Paste a Hugging Face token (saved only in your
+              browser&apos;s <code>localStorage</code>, never committed) to generate answers live via{" "}
+              <code>router.huggingface.co</code>.
+            </p>
+            <div className="hf-static-controls">
+              <input
+                type="password"
+                className="hf-token-input"
+                placeholder="hf_… (optional Hugging Face API token)"
+                value={hfTokenInput}
+                onChange={(e) => {
+                  setHfTokenInput(e.target.value);
+                  setHfSavedNotice(false);
+                }}
+                aria-label="Hugging Face API token"
+              />
+              <select
+                className="hf-model-select"
+                value={hfModel}
+                onChange={(e) => {
+                  setHfModel(e.target.value);
+                  saveHfModel(e.target.value);
+                  void pollModels();
+                }}
+                aria-label="Hugging Face model"
+              >
+                {HF_ROUTER_MODEL_OPTIONS.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  saveHfToken(hfTokenInput);
+                  saveHfModel(hfModel);
+                  setHfSavedNotice(true);
+                  void pollModels();
+                }}
+              >
+                Save Key
+              </button>
+              {hfTokenInput ? (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => {
+                    setHfTokenInput("");
+                    saveHfToken("");
+                    setHfSavedNotice(false);
+                    void pollModels();
+                  }}
+                >
+                  Clear
+                </button>
+              ) : null}
+            </div>
+            {hfSavedNotice ? (
+              <div className="hf-saved-note">Saved in this browser only — next query will call {hfModel}.</div>
+            ) : null}
+          </div>
+        </details>
+      ) : null}
+
       <div className="starter-chips" role="group" aria-label="Starter GraphRAG queries">
         {STARTER_QUERIES.map((sq, idx) => (
           <button
@@ -106,7 +194,11 @@ export function QueryConsole() {
             disabled={queryStatus === "loading"}
             data-testid="query-submit-btn"
           >
-            {queryStatus === "loading" ? "Running Local GraphRAG…" : "Run GraphRAG Query"}
+            {queryStatus === "loading"
+              ? IS_STATIC_PAGES && hfTokenInput
+                ? "Querying Hugging Face API…"
+                : "Running GraphRAG…"
+              : "Run GraphRAG Query"}
           </button>
         </div>
       </form>
@@ -114,7 +206,11 @@ export function QueryConsole() {
       {queryStatus === "loading" ? (
         <div className="query-loading" data-testid="query-loading">
           <Spinner
-            label={`Retrieving k-hop subgraph & running local Hugging Face inference (${elapsedSec.toFixed(1)}s)…`}
+            label={
+              IS_STATIC_PAGES && hfTokenInput
+                ? `Retrieving graph facts & calling Hugging Face Router (${elapsedSec.toFixed(1)}s)…`
+                : `Retrieving k-hop subgraph & running local Hugging Face inference (${elapsedSec.toFixed(1)}s)…`
+            }
           />
         </div>
       ) : null}

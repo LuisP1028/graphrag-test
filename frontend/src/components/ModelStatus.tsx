@@ -1,3 +1,4 @@
+import { IS_STATIC_PAGES } from "../api/client";
 import { useAppStore } from "../state/store";
 import { Badge } from "./common";
 
@@ -33,18 +34,26 @@ export function ModelStatus() {
         <span className="model-dev">{llm.device}</span>
         <Badge tone={stateTone(llm.state)}>{llm.state}</Badge>
       </div>
-      <div className="model-pill">
-        <span className="model-role">RAM</span>
-        <strong>
-          {memory.phys_footprint_mb.toFixed(0)} / {memory.budget_mb} MB
-        </strong>
-        {memory.mps_driver_mb !== null ? (
-          <span className="model-dev">MPS {memory.mps_driver_mb.toFixed(0)} MB</span>
-        ) : null}
-        <Badge tone={memory.within_budget ? "success" : "danger"}>
-          {memory.within_budget ? "in budget" : "over budget"}
-        </Badge>
-      </div>
+      {IS_STATIC_PAGES ? (
+        <div className="model-pill">
+          <span className="model-role">Mode</span>
+          <strong>GitHub Pages Static</strong>
+          <Badge tone="info">live snapshot</Badge>
+        </div>
+      ) : (
+        <div className="model-pill">
+          <span className="model-role">RAM</span>
+          <strong>
+            {memory.phys_footprint_mb.toFixed(0)} / {memory.budget_mb} MB
+          </strong>
+          {memory.mps_driver_mb !== null ? (
+            <span className="model-dev">MPS {memory.mps_driver_mb.toFixed(0)} MB</span>
+          ) : null}
+          <Badge tone={memory.within_budget ? "success" : "danger"}>
+            {memory.within_budget ? "in budget" : "over budget"}
+          </Badge>
+        </div>
+      )}
       {last_query_latency_ms !== null ? (
         <div className="model-pill">
           <span className="model-role">Last Query</span>

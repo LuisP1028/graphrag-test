@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { IS_STATIC_PAGES } from "../api/client";
 import { useAppStore } from "../state/store";
 import { ErrorPanel } from "./ErrorPanel";
 
@@ -7,6 +8,19 @@ export function RefreshControl() {
   const refreshJob = useAppStore((s) => s.refreshJob);
   const refreshError = useAppStore((s) => s.refreshError);
   const startRefresh = useAppStore((s) => s.startRefresh);
+
+  if (IS_STATIC_PAGES) {
+    return (
+      <div className="refresh-control" data-testid="refresh-control">
+        <span
+          className="snapshot-pill"
+          title="GitHub Pages hosts a pre-ingested S&P 500 AI snapshot. Run 'make start' locally for live yfinance refresh."
+        >
+          Static Snapshot
+        </span>
+      </div>
+    );
+  }
 
   const running = refreshJob?.status === "queued" || refreshJob?.status === "running";
   const pct =
