@@ -6,3 +6,16 @@ dist/
 build/
 coverage/
 *.log
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+test-results/
+playwright-report/
+playwright/.cache/
+*.tsbuildinfo

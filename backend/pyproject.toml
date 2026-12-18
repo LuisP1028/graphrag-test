@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphrag-kl"
+version = "0.3.0"
+description = "S&P 500 AI Kalecki-Levy Profit Equation Knowledge Graph + Local Hugging Face GraphRAG"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "lxml>=5.0",
+    "networkx>=3.3",
+    "pandas>=2.2",
+    "pydantic>=2.10",
+    "sentence-transformers>=3.0",
+    "torch>=2.4",
+    "transformers>=4.48",
+    "uvicorn>=0.30",
+    "yfinance>=0.2.50",
+]
+
+[project.scripts]
+graphrag-kl = "graphrag_kl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["graphrag_kl*"]
+
+[tool.setuptools.package-data]
+"graphrag_kl.ingest.taxonomy" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "live: live external network tests (Wikipedia + yfinance)",
+    "model: local Hugging Face model tests (MiniLM + Qwen2.5-0.5B)",
+]

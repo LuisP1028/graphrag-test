@@ -1,0 +1,81 @@
+{
+  "roles": [
+    {
+      "id": "ai_semiconductors",
+      "label": "AI Semiconductors",
+      "description": "GPU, accelerator, custom AI ASIC, HBM memory, semiconductor equipment, and EDA leaders powering AI compute."
+    },
+    {
+      "id": "hyperscalers_cloud",
+      "label": "Hyperscalers & Cloud",
+      "description": "Cloud and AI data-center operators deploying massive GPU CapEx to train and serve foundation models."
+    },
+    {
+      "id": "ai_servers_networking",
+      "label": "AI Servers & Networking",
+      "description": "AI rack/server integrators, high-speed switching, interconnects, storage, and data-center thermal/power infrastructure."
+    },
+    {
+      "id": "enterprise_ai_software",
+      "label": "Enterprise AI Software",
+      "description": "Enterprise workflow, copilot, analytics, and decision-intelligence platforms monetizing applied AI."
+    },
+    {
+      "id": "ai_security_data",
+      "label": "AI Security & Data",
+      "description": "AI-driven cybersecurity, cloud observability, and telemetry platforms defending distributed workloads."
+    }
+  ],
+  "companies": [
+    {"ticker": "NVDA", "primary_role": "ai_semiconductors", "secondary_roles": ["ai_servers_networking"], "aliases": ["Nvidia", "NVIDIA Corp"], "rationale": "Dominant AI training and inference GPU, CUDA, and NVLink interconnect supplier."},
+    {"ticker": "AMD", "primary_role": "ai_semiconductors", "secondary_roles": [], "aliases": ["Advanced Micro Devices"], "rationale": "Instinct MI-series AI accelerators and EPYC data-center processors."},
+    {"ticker": "INTC", "primary_role": "ai_semiconductors", "secondary_roles": [], "aliases": ["Intel", "Intel Corp"], "rationale": "Gaudi AI accelerators, Xeon CPUs, and capital-intensive foundry turnaround."},
+    {"ticker": "AVGO", "primary_role": "ai_semiconductors", "secondary_roles": ["ai_servers_networking"], "aliases": ["Broadcom"], "rationale": "Custom AI XPUs/ASICs for hyperscalers and Tomahawk high-radix Ethernet AI switches."},
+    {"ticker": "QCOM", "primary_role": "ai_semiconductors", "secondary_roles": [], "aliases": ["Qualcomm"], "rationale": "Edge AI NPU silicon for mobile, PC, and automotive inference."},
+    {"ticker": "TXN", "primary_role": "ai_semiconductors", "secondary_roles": [], "aliases": ["Texas Instruments"], "rationale": "Analog power-management silicon supporting AI server racks and industrial edge."},
+    {"ticker": "MU", "primary_role": "ai_semiconductors", "secondary_roles": [], "aliases": ["Micron", "Micron Technology"], "rationale": "High-Bandwidth Memory (HBM3E) and DDR5 supplier for AI GPU accelerators."},
+    {"ticker": "AMAT", "primary_role": "ai_semiconductors", "secondary_roles": [], "aliases": ["Applied Materials"], "rationale": "Wafer fabrication deposition and etch equipment for leading-edge AI logic and HBM."},
+    {"ticker": "LRCX", "primary_role": "ai_semiconductors", "secondary_roles": [], "aliases": ["Lam Research"], "rationale": "Advanced etch and deposition systems enabling 3D HBM stacking and Gate-All-Around AI nodes."},
+    {"ticker": "KLAC", "primary_role": "ai_semiconductors", "secondary_roles": [], "aliases": ["KLA", "KLA Corp"], "rationale": "Process control and wafer inspection systems critical for sub-3nm AI chip yield."},
+    {"ticker": "SNPS", "primary_role": "ai_semiconductors", "secondary_roles": ["enterprise_ai_software"], "aliases": ["Synopsys"], "rationale": "AI-assisted EDA design tools and silicon IP used across custom AI accelerators."},
+    {"ticker": "CDNS", "primary_role": "ai_semiconductors", "secondary_roles": ["enterprise_ai_software"], "aliases": ["Cadence", "Cadence Design Systems"], "rationale": "Electronic design automation and verification suites for hyperscale AI silicon."},
+
+    {"ticker": "MSFT", "primary_role": "hyperscalers_cloud", "secondary_roles": ["enterprise_ai_software"], "aliases": ["Microsoft"], "rationale": "Azure AI supercomputing infrastructure, OpenAI cloud partner, and enterprise Copilot suite."},
+    {"ticker": "AMZN", "primary_role": "hyperscalers_cloud", "secondary_roles": [], "aliases": ["Amazon", "AWS"], "rationale": "AWS cloud AI infrastructure, Trainium/Inferentia custom chips, and Bedrock model platform."},
+    {"ticker": "GOOGL", "primary_role": "hyperscalers_cloud", "secondary_roles": ["ai_semiconductors"], "aliases": ["Alphabet", "Google"], "rationale": "Google Cloud Vertex AI, Gemini models, and custom TPU AI supercomputer clusters."},
+    {"ticker": "META", "primary_role": "hyperscalers_cloud", "secondary_roles": ["enterprise_ai_software"], "aliases": ["Meta", "Meta Platforms"], "rationale": "Massive AI GPU data-center buildout powering Llama foundation models and ad ranking."},
+    {"ticker": "ORCL", "primary_role": "hyperscalers_cloud", "secondary_roles": ["enterprise_ai_software"], "aliases": ["Oracle"], "rationale": "OCI bare-metal GPU superclusters and Stargate/enterprise AI cloud infrastructure buildout."},
+    {"ticker": "IBM", "primary_role": "hyperscalers_cloud", "secondary_roles": ["enterprise_ai_software"], "aliases": ["IBM", "International Business Machines"], "rationale": "watsonx enterprise AI governance, foundation models, and hybrid cloud infrastructure."},
+    {"ticker": "EQIX", "primary_role": "hyperscalers_cloud", "secondary_roles": ["ai_servers_networking"], "aliases": ["Equinix"], "rationale": "Interconnected colocation data centers hosting private AI inference and cloud on-ramps."},
+    {"ticker": "DLR", "primary_role": "hyperscalers_cloud", "secondary_roles": ["ai_servers_networking"], "aliases": ["Digital Realty"], "rationale": "High-density hyperscale AI data-center campuses and liquid-cooling capacity."},
+
+    {"ticker": "SMCI", "primary_role": "ai_servers_networking", "secondary_roles": [], "aliases": ["Supermicro", "Super Micro Computer"], "rationale": "Direct-liquid-cooled GPU server racks engineered for NVIDIA and AMD AI clusters."},
+    {"ticker": "DELL", "primary_role": "ai_servers_networking", "secondary_roles": [], "aliases": ["Dell", "Dell Technologies"], "rationale": "PowerEdge XE AI server systems and enterprise AI factory infrastructure."},
+    {"ticker": "HPE", "primary_role": "ai_servers_networking", "secondary_roles": [], "aliases": ["Hewlett Packard Enterprise"], "rationale": "Cray EX AI supercomputers and ProLiant liquid-cooled AI server clusters."},
+    {"ticker": "ANET", "primary_role": "ai_servers_networking", "secondary_roles": [], "aliases": ["Arista", "Arista Networks"], "rationale": "Ultra-low-latency 400G/800G Ethernet fabrics connecting hyperscale AI GPU clusters."},
+    {"ticker": "CSCO", "primary_role": "ai_servers_networking", "secondary_roles": ["ai_security_data"], "aliases": ["Cisco", "Cisco Systems"], "rationale": "Silicon One AI data-center networking and Splunk/observability AI operations."},
+    {"ticker": "NTAP", "primary_role": "ai_servers_networking", "secondary_roles": [], "aliases": ["NetApp"], "rationale": "High-throughput enterprise storage pipelines feeding AI training and RAG workloads."},
+    {"ticker": "APH", "primary_role": "ai_servers_networking", "secondary_roles": [], "aliases": ["Amphenol"], "rationale": "High-speed copper/optical backplane interconnects inside dense AI GPU racks."},
+    {"ticker": "VRT", "primary_role": "ai_servers_networking", "secondary_roles": [], "aliases": ["Vertiv", "Vertiv Holdings"], "rationale": "High-density power distribution and liquid cooling infrastructure for AI data centers."},
+    {"ticker": "JBL", "primary_role": "ai_servers_networking", "secondary_roles": [], "aliases": ["Jabil"], "rationale": "Hyperscale AI server rack manufacturing, optical transceivers, and liquid-cooling assembly."},
+
+    {"ticker": "CRM", "primary_role": "enterprise_ai_software", "secondary_roles": [], "aliases": ["Salesforce"], "rationale": "Agentforce and Einstein autonomous enterprise CRM AI agents."},
+    {"ticker": "PLTR", "primary_role": "enterprise_ai_software", "secondary_roles": ["ai_security_data"], "aliases": ["Palantir", "Palantir Technologies"], "rationale": "AIP (Artificial Intelligence Platform) ontology-grounded enterprise & defense workflows."},
+    {"ticker": "NOW", "primary_role": "enterprise_ai_software", "secondary_roles": [], "aliases": ["ServiceNow"], "rationale": "Now Assist generative AI agents automating enterprise IT and workflow operations."},
+    {"ticker": "ADBE", "primary_role": "enterprise_ai_software", "secondary_roles": [], "aliases": ["Adobe"], "rationale": "Firefly generative creative AI models embedded across Creative Cloud and Document Cloud."},
+    {"ticker": "INTU", "primary_role": "enterprise_ai_software", "secondary_roles": [], "aliases": ["Intuit"], "rationale": "Intuit Assist financial AI agents across QuickBooks, TurboTax, and Credit Karma."},
+    {"ticker": "ADSK", "primary_role": "enterprise_ai_software", "secondary_roles": [], "aliases": ["Autodesk"], "rationale": "Generative design and AI-assisted CAD/BIM engineering workflows."},
+    {"ticker": "WDAY", "primary_role": "enterprise_ai_software", "secondary_roles": [], "aliases": ["Workday"], "rationale": "Illuminate enterprise HR and finance AI models embedded across workforce planning."},
+    {"ticker": "ACN", "primary_role": "enterprise_ai_software", "secondary_roles": [], "aliases": ["Accenture"], "rationale": "Enterprise generative AI systems integration and cloud data modernization practice."},
+    {"ticker": "APP", "primary_role": "enterprise_ai_software", "secondary_roles": [], "aliases": ["AppLovin"], "rationale": "AXON machine-learning ad-auction engine optimizing mobile monetization."},
+    {"ticker": "FICO", "primary_role": "enterprise_ai_software", "secondary_roles": [], "aliases": ["Fair Isaac", "FICO"], "rationale": "Predictive analytics, fraud scoring, and decision-optimization models."},
+
+    {"ticker": "CRWD", "primary_role": "ai_security_data", "secondary_roles": [], "aliases": ["CrowdStrike"], "rationale": "Charlotte AI and Falcon cloud-native AI endpoint and threat-hunting platform."},
+    {"ticker": "PANW", "primary_role": "ai_security_data", "secondary_roles": [], "aliases": ["Palo Alto Networks"], "rationale": "Precision AI security platform for autonomous SOC and zero-trust threat defense."},
+    {"ticker": "FTNT", "primary_role": "ai_security_data", "secondary_roles": [], "aliases": ["Fortinet"], "rationale": "FortiAI security operations and ML-accelerated network security appliances."},
+    {"ticker": "DDOG", "primary_role": "ai_security_data", "secondary_roles": ["enterprise_ai_software"], "aliases": ["Datadog"], "rationale": "LLM observability, Bits AI autonomous incident triage, and cloud telemetry."},
+    {"ticker": "FFIV", "primary_role": "ai_security_data", "secondary_roles": ["ai_servers_networking"], "aliases": ["F5"], "rationale": "AI inference API security and multi-cloud application traffic delivery."},
+    {"ticker": "AKAM", "primary_role": "ai_security_data", "secondary_roles": [], "aliases": ["Akamai", "Akamai Technologies"], "rationale": "Edge inference security, bot/API protection, and distributed cloud compute."},
+    {"ticker": "GEN", "primary_role": "ai_security_data", "secondary_roles": [], "aliases": ["Gen Digital"], "rationale": "AI-driven consumer cyber-safety and scam/deepfake detection tools."}
+  ]
+}

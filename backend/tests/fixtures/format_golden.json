@@ -1,0 +1,26 @@
+{
+  "usd": [
+    {"input": null, "expected": "—"},
+    {"input": 0.0, "expected": "$0"},
+    {"input": 1250000000.0, "expected": "$1.25B"},
+    {"input": -12030000000.0, "expected": "-$12.03B"},
+    {"input": -28720000000.0, "expected": "-$28.72B"},
+    {"input": 75660000000.0, "expected": "$75.66B"},
+    {"input": -20810000.0, "expected": "-$20.81M"},
+    {"input": 450000.0, "expected": "$450.00K"},
+    {"input": 1420000000000.0, "expected": "$1.42T"},
+    {"input": -500.0, "expected": "-$500"}
+  ],
+  "pct": [
+    {"input": null, "expected": "—"},
+    {"input": 0.0, "expected": "0.00%"},
+    {"input": -0.0126, "expected": "-1.26%"},
+    {"input": 0.5432, "expected": "54.32%"},
+    {"input": -0.15, "expected": "-15.00%"}
+  ],
+  "utc": [
+    {"input": null, "expected": "—"},
+    {"input": "2026-12-18T18:36:17Z", "expected": "2026-12-18 18:36 UTC"},
+    {"input": "2026-12-18T18:36:17+00:00", "expected": "2026-12-18 18:36 UTC"}
+  ]
+}
